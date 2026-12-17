@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Kabana Pharmaceuticals — Import Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sample-banner"><div class="wrap"><span>Demo</span>Sample data only — not real Kabana or EFDA records.</div></div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="brand-row"><div class="monogram" aria-hidden="true">K</div><h1>Kabana Pharmaceuticals</h1></div>
+      <p class="lead">See what was imported most, what profited most, and what to import next — in one place.</p>
+      <div class="hero-actions"><button class="btn light" id="start-tour" type="button">▶ Start 60-second demo</button><button class="btn ghost" id="open-report" type="button">Management report</button></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Demo sections">
+  <div class="wrap tabs-inner" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-panel="dashboard">Dashboard</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="records">Import Records</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="analysis">Analysis</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="suggestion">Next Import</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="kabana">For Kabana</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="workload">Less Workload</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="datain">Data In</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- DASHBOARD -->
+<section class="panel active" id="panel-dashboard">
+  <div class="section-head">
+    <h2>Dashboard</h2>
+    <p>The main answers, first. Tap any medicine name to see its detail.</p>
+  </div>
+  <div class="exec-head"><h3>Notice this first</h3></div>
+  <div class="exec" id="exec"></div>
+  <div class="kpis" id="kpis"></div>
+  <details class="more">
+    <summary>More highlights</summary>
+    <div class="insights" id="insights"></div>
+  </details>
+  <div class="grid2 stack" style="margin-top:28px">
+    <div class="card">
+      <h3>Imports by year — all importers</h3>
+      <p class="hint">Total quantity imported per year, in <strong>units</strong> (see the unit note under Import Records).</p>
+      <div class="bars" id="chart-years"></div>
+    </div>
+    <div class="card">
+      <h3>Kabana profit by medicine</h3>
+      <p class="hint">Profit in <strong>birr</strong> = sales money &minus; total cost, from Kabana&rsquo;s sales records.</p>
+      <div class="bars" id="chart-profit"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:24px">
+    <h3>Alerts needing attention</h3>
+    <p class="hint">From stock, expiry and registration dates — so nothing is discovered too late.</p>
+    <div class="alerts" id="alerts"></div>
+  </div>
+</section>
+
+<!-- RECORDS -->
+<section class="panel" id="panel-records">
+  <div class="section-head">
+    <h2>Import records</h2>
+    <p>First choose whose records to see. Then search, or filter by medicine, importer, or year.</p>
+  </div>
+  <div class="view-toggle" role="group" aria-label="Choose which importers to show">
+    <button id="view-all" class="active" type="button" aria-pressed="true">All importers<small>Every importer in the records</small></button>
+    <button id="view-kabana" type="button" aria-pressed="false">Only Kabana<small>Kabana Pharmaceuticals only</small></button>
+  </div>
+  <div class="view-summary" id="view-summary" aria-live="polite"></div>
+  <p class="unit-note"><strong>Quantity unit:</strong> sample quantities are in <strong>units</strong> — one unit = one pack/item as recorded. The real EFDA/Kabana unit must be confirmed from their export: packs, boxes, tablets etc. must not be mixed in one total.</p>
+  <div class="filters">
+    <div class="search-field"><label for="f-search">Search</label><input id="f-search" type="search" placeholder="Medicine, importer, country…"></div>
+    <div><label for="f-medicine">Medicine</label><select id="f-medicine"></select></div>
+    <div><label for="f-importer">Importer</label><select id="f-importer"></select></div>
+    <div><label for="f-year">Year</label><select id="f-year"></select></div>
+    <div><label aria-hidden="true">&nbsp;</label><button class="btn secondary" id="f-clear" type="button">Clear</button></div>
+  </div>
+  <p class="count-line" id="record-count"></p>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>Date</th><th>Importer</th><th>Medicine</th><th class="num">Quantity (units)</th><th>Supplier country</th><th>Status</th></tr></thead>
+      <tbody id="record-rows"></tbody>
+    </table>
+  </div>
+  <div class="show-more"><button class="btn secondary" id="show-more" type="button">Show more records</button></div>
+</section>
+
+<!-- ANALYSIS -->
+<section class="panel" id="panel-analysis">
+  <div class="section-head">
+    <h2>Analysis</h2>
+    <p>What was imported most, and what profited most for Kabana.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Most imported medicines</h3>
+      <p class="hint">Ranked by total quantity (units) across all importers. Growth compares the latest year with the year before.</p>
+      <div class="rank-list" id="rank-imported"></div>
+    </div>
+    <div class="card">
+      <h3>Most profitable for Kabana</h3>
+      <p class="hint">Ranked by total profit. Margin = profit &divide; sales money — profit earned per birr of sales.</p>
+      <div class="rank-list" id="rank-profit"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:24px">
+    <h3>Importer comparison</h3>
+    <p class="hint">Who imports what, and how much — Kabana&rsquo;s position against other importers in the records shown. Tap an importer to see their records.</p>
+    <div id="importer-table"></div>
+  </div>
+  <div class="card" style="margin-top:24px">
+    <h3>Demand trend by medicine</h3>
+    <p class="hint">Quantity in units imported by all importers, year by year. A big total that is falling is a warning; a smaller medicine growing fast can be the better next order.</p>
+    <div id="trend-table"></div>
+  </div>
+</section>
+
+<!-- SUGGESTION -->
+<section class="panel" id="panel-suggestion">
+  <div class="section-head">
+    <h2>Next import suggestion</h2>
+    <p>Each medicine is scored out of 100, with the reasons shown. <strong>Tap any suggested medicine — or its “See details and graph” button —</strong> to open its trend graph, profit, stock and suggested order range. Management still decides.</p>
+  </div>
+  <div id="score-list"></div>
+  <div class="note"><strong>Suggestion only.</strong> This ranking supports the decision; it does not make it. Management still checks supplier price, cash available, registration validity and market conditions. A score is not a guarantee of profit.</div>
+</section>
+
+<!-- FOR KABANA -->
+<section class="panel" id="panel-kabana">
+  <div class="section-head">
+    <h2>For Kabana</h2>
+    <p>Only Kabana Pharmaceuticals: its imports, profit, stock, risks and next actions. Tap any medicine name for its detail and graph.</p>
+  </div>
+  <div id="kabana-body"></div>
+</section>
+
+<!-- WORKLOAD -->
+<section class="panel" id="panel-workload">
+  <div class="section-head">
+    <h2>How the daily load decreases</h2>
+    <p>The same everyday tasks — before, and with the system.</p>
+  </div>
+  <div class="compare" id="compare"></div>
+  <div class="note" style="margin-top:24px"><strong>The result:</strong> records are organised once and reused for every question. Reports that took hours of searching and calculating become a filter and a glance at the dashboard.</div>
+</section>
+
+<!-- DATA IN -->
+<section class="panel" id="panel-datain">
+  <div class="section-head">
+    <h2>How data comes in</h2>
+    <p>EFDA records and Kabana records, uploaded as files. No password is ever shared.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>EFDA records</h3><p>The company logs in to EFDA itself and exports the import records as Excel, CSV or JSON, if EFDA provides export. The file is then uploaded here and organised automatically. An automatic connection is added only if EFDA officially provides one.</p></div>
+    <div class="step"><div class="n">2</div><h3>Kabana records</h3><p>Kabana&rsquo;s own Excel, CSV or JSON records, invoices and sales records provide buying cost, selling price, quantities sold and stock. This is where profit comes from — EFDA does not hold it.</p></div>
+    <div class="step"><div class="n">3</div><h3>Analysis &amp; suggestion</h3><p>The system cleans names and dates, removes duplicates, then calculates rankings, trends, margins and the next-import score. Management reviews and decides.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>Try it: upload your records</h3>
+    <p class="hint">This demo reads the file in your browser only and recalculates the dashboard, records, analysis and next-import suggestion. Make the three choices below, then upload. If anything is wrong with the file, the demo explains the problem in plain words and keeps the current data.</p>
+
+    <p class="unit-note"><strong>Quantity unit:</strong> sample quantities are in <strong>units</strong> (one unit = one pack/item as recorded). Confirm the real unit from the EFDA/Kabana export before mixing files — packs, boxes and tablets must not be added together. You can add an optional <code>unit</code> column/field (also <code>uom</code> or <code>pack_unit</code>) to each record; if a file mixes units, the demo will warn you.</p>
+    <div class="choice-step">
+      <h4>Step 1 — What data is this?</h4>
+      <p>Choose where the file comes from, so the demo treats it the right way.</p>
+      <div class="choice-grid three" role="group" aria-label="What data is this">
+        <button class="choice-btn" type="button" data-source="efda" aria-pressed="false"><strong>EFDA import records</strong><small>Imports by all importers. EFDA does not hold profit, so profit stays as it is.</small></button>
+        <button class="choice-btn" type="button" data-source="kabana" aria-pressed="false"><strong>Kabana company records</strong><small>Kabana&rsquo;s own records. The importer can be left out, and sales, cost, stock and expiry count for profit.</small></button>
+        <button class="choice-btn selected" type="button" data-source="both" aria-pressed="true"><strong>Both / mixed file</strong><small>Import records and Kabana money figures together. Every field in the file is used as it is.</small></button>
+      </div>
+    </div>
+
+    <div class="choice-step">
+      <h4>Step 2 — How should it be used?</h4>
+      <p>Replace everything, or add the new records to what is already here.</p>
+      <div class="choice-grid two" role="group" aria-label="How should the file be used">
+        <button class="choice-btn selected" type="button" data-mode="replace" aria-pressed="true"><strong>Replace current data</strong><small>Start again from this file only. The current records are removed.</small></button>
+        <button class="choice-btn" type="button" data-mode="add" aria-pressed="false"><strong>Add to current data</strong><small>Keep the current records and add the new ones. Exact duplicates are skipped.</small></button>
+      </div>
+    </div>
+
+    <div class="choice-step" style="margin-bottom:0">
+      <h4>Step 3 — Choose the file type</h4>
+      <p>Each record needs <code>date, medicine, quantity</code> — date as <code>YYYY-MM-DD</code> — plus <code>importer</code>, unless you chose Kabana company records in Step 1. <code>country</code>, <code>status</code> and <code>unit</code> are optional, and common names like <code>medicine_name</code>, <code>import_date</code> and <code>qty</code> also work. Kabana records can also include <code>sales</code>, <code>cost</code> (or <code>profit</code>), <code>stock</code> and <code>expiry_months</code> for profit and the next-import score. JSON can be a list <code>[ … ]</code> or wrapped as <code>{"data": [ … ]}</code> or <code>{"records": [ … ]}</code>.</p>
+      <p class="choice-summary" id="choice-summary" aria-live="polite">You chose: Both / mixed file · Replace current data. Now choose Upload CSV or Upload JSON.</p>
+      <div class="upload-box">
+        <div class="upload-actions">
+          <label class="btn" for="data-file-csv">Upload CSV</label>
+          <input type="file" id="data-file-csv" accept=".csv,text/csv">
+          <label class="btn" for="data-file-json">Upload JSON</label>
+          <input type="file" id="data-file-json" accept=".json,application/json">
+        </div>
+        <div class="template-actions">
+          <button class="btn secondary" id="csv-template" type="button">Download CSV template</button>
+          <button class="btn secondary" id="json-template" type="button">Download JSON example</button>
+          <button class="btn secondary" id="data-reset" type="button">Restore sample data</button>
+        </div>
+        <p style="margin-bottom:0">The template and example match your Step 1 choice, so you can see exactly what to fill in.</p>
+        <details class="json-example">
+          <summary>See the JSON shape</summary>
+          <pre>{
+  "data": [
+    {
+      "date": "2026-01-15",
+      "importer": "Kabana Pharmaceuticals",
+      "medicine": "Paracetamol 500mg",
+      "quantity": 12000,
+      "unit": "units",
+      "country": "India",
+      "status": "Completed",
+      "sales": 900000,
+      "cost": 690000,
+      "stock": 4200,
+      "expiry_months": 14
+    }
+  ]
+}</pre>
+        </details>
+        <div class="msg" id="upload-msg" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:24px"><strong>Security:</strong> the company never shares its EFDA password with this system or with anyone building it. Export and upload keeps control with the company.</div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><strong>Kabana Pharmaceuticals — demo.</strong> The demo starts with sample medicines, importers, quantities, costs and profits created to demonstrate the system — they are not real Kabana or EFDA records. A CSV or JSON file you upload is read in your browser only. The next-import ranking is a suggestion for management to judge, not a guarantee.</div>
+</footer>
+
+
+<div class="drawer-overlay" id="drawer-overlay" role="dialog" aria-modal="true" aria-label="Medicine detail">
+  <aside class="drawer"><button class="btn secondary close" id="drawer-close" type="button">Close ✕</button><div id="drawer-body"></div></aside>
+</div>
+<div class="tour-bar" id="tour-bar" role="dialog" aria-label="Guided demo">
+  <p class="step-tag" id="tour-tag"></p><h3 id="tour-title"></h3><p id="tour-text"></p>
+  <div class="tour-actions"><div class="tour-dots" id="tour-dots"></div><span class="spacer"></span>
+  <button class="btn ghost" id="tour-exit" type="button">Exit</button>
+  <button class="btn ghost" id="tour-back" type="button">← Back</button>
+  <button class="btn light" id="tour-next" type="button">Next →</button></div>
+</div>
+<div class="report-overlay" id="report-overlay" role="dialog" aria-modal="true" aria-label="Management report">
+  <div class="report-box"><button class="btn secondary close" id="report-close" type="button">Close ✕</button><div id="report-body"></div></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
