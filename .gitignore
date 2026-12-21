@@ -1,11 +1,10 @@
-node_modules/
-dist/
-build/
-.DS_Store
-*.log
-# Real client data must never be committed
+kabana-data.json
+kabana-data.json.tmp
 *.csv
 *.json
-!package.json
+!go.mod
 .env
 .env.*
+uploads/
+*.exe
+kabana-real-system
